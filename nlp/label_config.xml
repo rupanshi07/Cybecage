@@ -1,13 +1,25 @@
 <View>
-  <Labels name="label" toName="text">
-    <Label value="CVE_ID"/>
-    <Label value="VENDOR"/>
-    <Label value="SOFTWARE"/>
-    <Label value="PACKAGE"/>
-    <Label value="VERSION"/>
-    <Label value="PATCH_VERSION"/>
-    <Label value="VULNERABILITY_TYPE"/>
-    <Label value="ATTACK_VECTOR"/>
+  <Header value="$cve_id" size="4"/>
+
+  <Labels name="label" toName="text" showInline="true">
+    <Label value="CVE_ID"             background="#546E7A" hotkey="1"/>
+    <Label value="VENDOR"             background="#3949AB" hotkey="2"/>
+    <Label value="SOFTWARE"           background="#1E88E5" hotkey="3"/>
+    <Label value="PACKAGE"            background="#00897B" hotkey="4"/>
+    <Label value="VERSION"            background="#F57C00" hotkey="5"/>
+    <Label value="PATCH_VERSION"      background="#2E7D32" hotkey="6"/>
+    <Label value="VULNERABILITY_TYPE" background="#D32F2F" hotkey="7"/>
+    <Label value="ATTACK_VECTOR"      background="#6A1B9A" hotkey="8"/>
   </Labels>
-  <Text name="text" value="$text"/>
+
+  <View style="padding: 16px; margin-top: 10px; border: 1px solid #cfd8dc; border-radius: 8px; background: #ffffff; font-size: 17px; line-height: 1.8;">
+    <Text name="text" value="$text"/>
+  </View>
+
+  <View style="margin-top: 12px;">
+    <Choices name="review" toName="text" choice="multiple" showInline="true">
+      <Choice value="Needs second review"/>
+      <Choice value="Ambiguous text"/>
+    </Choices>
+  </View>
 </View>

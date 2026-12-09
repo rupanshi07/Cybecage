@@ -1,7 +1,7 @@
+# Core (PySpark/HDFS run inside Docker, so pyspark is not needed here)
 requests
 tqdm
 python-dotenv
-pyspark
 pymongo
 fastapi
 uvicorn
