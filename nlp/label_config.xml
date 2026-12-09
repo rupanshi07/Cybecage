@@ -1,0 +1,13 @@
+<View>
+  <Labels name="label" toName="text">
+    <Label value="CVE_ID"/>
+    <Label value="VENDOR"/>
+    <Label value="SOFTWARE"/>
+    <Label value="PACKAGE"/>
+    <Label value="VERSION"/>
+    <Label value="PATCH_VERSION"/>
+    <Label value="VULNERABILITY_TYPE"/>
+    <Label value="ATTACK_VECTOR"/>
+  </Labels>
+  <Text name="text" value="$text"/>
+</View>

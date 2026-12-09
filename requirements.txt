@@ -1,0 +1,11 @@
+requests
+tqdm
+python-dotenv
+pyspark
+pymongo
+fastapi
+uvicorn
+packaging
+semver
+pandas
+pyarrow

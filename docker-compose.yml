@@ -1,0 +1,41 @@
+# HDFS (1 NameNode + 1 DataNode) + Spark, all on one machine (pseudo-distributed).
+# Start:  docker compose up -d      Stop (keeps HDFS data):  docker compose stop
+# WARNING: "docker compose down" deletes the containers AND the HDFS data.
+services:
+  namenode:
+    image: apache/hadoop:3
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9870:9870"      # NameNode web UI
+    env_file:
+      - ./hadoop.env
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+    volumes:
+      - ./data:/input:ro         # project data, read-only
+      - ./scripts:/scripts:ro
+
+  datanode:
+    image: apache/hadoop:3
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    env_file:
+      - ./hadoop.env
+    depends_on:
+      - namenode
+
+  spark:
+    image: apache/spark:3.5.3-python3
+    hostname: spark
+    command: ["sleep", "infinity"]
+    ports:
+      - "4040:4040"      # Spark UI (only while a job runs)
+    env_file:
+      - ./hadoop.env
+    volumes:
+      - ./spark:/opt/jobs
+      - ./data:/data
+    depends_on:
+      - namenode
+      - datanode

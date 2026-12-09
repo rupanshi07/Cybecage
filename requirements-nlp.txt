@@ -1,0 +1,7 @@
+# Install PyTorch with CUDA FIRST (see README), then:
+transformers
+datasets
+seqeval
+accelerate
+sentence-transformers
+scikit-learn
