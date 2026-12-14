@@ -61,6 +61,9 @@ def convert(task, annotation, stats, keep_ambiguous):
             stats["overlap_dropped"] += 1
             continue
         clean.append((s, e, lab)); last_end = e
+    if not clean:
+        stats["no_entities"] += 1
+        stats["no_entities_ids"] = stats.get("no_entities_ids", []) + [task["data"].get("cve_id")]
     cuts = {p for s, e, _ in clean for p in (s, e)}
     toks = tokenize(text, cuts)
     tags = ["O"] * len(toks)
@@ -122,7 +125,10 @@ def main():
 
     print(f"tasks in export: {len(tasks)} | usable records: {len(rows)} | "
           f"tasks with >1 annotation: {multi}")
-    print("skipped/dropped:", {k: v for k, v in stats.items() if not k.startswith("entities_")})
+    print("skipped/dropped:", {k: v for k, v in stats.items() if not k.startswith("entities_") and k != "no_entities_ids"})
+    if stats.get("no_entities"):
+        print(f"WARNING: {stats['no_entities']} annotated record(s) contain NO entity at all - possibly submitted empty by mistake: "
+              f"{stats.get('no_entities_ids')}")
     print(f"{'split':<11}{'records':>8}" + "".join(f"{l[:9]:>11}" for l in LABELS))
     for name in ("train", "validation", "test"):
         c = Counter(t[2:] for r in per[name] for t in r["ner_tags"] if t.startswith("B-"))

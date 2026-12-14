@@ -1,4 +1,4 @@
-# CybeCage NER annotation guidelines (v0.4)
+# CybeCage NER annotation guidelines (v0.5)
 
 Unit: one CVE description = one document. Annotate **character spans** in Label Studio.
 Drafts are pre-filled by rules (`rules-v3`). **Correct them; never trust them.**
@@ -50,7 +50,7 @@ When the 2024 CVE-labelling paper and its dataset are obtained, map its entity c
 8. **ATTACK_VECTOR:** "remote" counts also in "remote attack vectors".
 9. **Borderline (flag with "Needs second review"):** multi-OS lists with service packs, impact words such as "memory corruption".
 
-## Rulings added after the first real tasks (v0.4)
+## Rulings added after the first real tasks (v0.3)
 10. **PACKAGE vs SOFTWARE (replaces the "library or application" test in rule 4):** if a mention matches the
     package-registry name (npm / PyPI / Packagist), case-insensitively, it is **PACKAGE** - even when it is an application
     (Flowise, Locutus). Every other product name is **SOFTWARE**. Label every mention, not only the first.
@@ -83,3 +83,24 @@ When the 2024 CVE-labelling paper and its dataset are obtained, map its entity c
     Clauses ("passwords are stored in plaintext") are not. Both a long form and its abbreviation are labelled.
 26. **"below" / "prior to" / "through" / "up to"** are range wording and belong to the VERSION span ("below 6310").
 27. **Hardware models** ("Air 6372, 5760...") and chipsets are not labelled.
+
+## Rulings added after the AI-assisted batches (v0.5)
+28. **Fix-pack / interim-fix suffixes stay inside the VERSION span:** `8.x before 8.0.1.4 IF3`, `4.0.2 before 4.0.2.14 LA012`,
+    `<= R 4.4-00P3`, `7.0 before P2`.
+29. **"Prior to versions A and B"** and **"before A/B"** are ONE VERSION span. **"All versions < X"**: the span starts at `<`.
+30. **A range written with a dash** is one VERSION span: `8.0.0-M1 - 8.0.3`. A date used as a version bound counts too: `through 2020-08-25`.
+31. **A version mentioned for another reason** (e.g. "sandbox introduced in version 1.103.0") is not labelled.
+32. **ATTACK_VECTOR forms:** `remote`, `remotely`, `network-based`, `local`, `adjacent`, `physical` - also in "remote web servers" and
+    "remote low privileged attacker". Not: "authenticated", "unauthenticated".
+33. **PACKAGE** also covers crates, gems and other registry packages ("arr crate") and a name the text calls a package/module/library.
+    Code or module paths (`praisonai.bots.HTTPApproval`) are not labelled.
+34. **Product names:** use the full name ("Tecnomatix Plant Simulation", "AWS IoT Device SDK v2 for Java"), label short forms too
+    ("SMH", "AnyConnect", "libcurl" separately from "curl"). Release names: SOFTWARE `macOS Sequoia`, PATCH_VERSION `15`.
+    A plugin's tagline ("- The Contact Form Builder...") is not part of the name.
+35. **VENDOR** is the full company name as written ("Amazon Web Services", "TAIWAN SECOM CO., LTD.").
+36. **Not labelled:** the platform or framework a product runs on or plugs into ("CodeIgniter 4 PHP framework", WordPress, Windows after
+    "on ..."), components (WebKit, "Shift Logbook application"), hardware models, Android app IDs after "aka".
+    Safari and iOS are products (SOFTWARE).
+37. **More weakness names to label:** CRLF injection, HTTP response splitting attacks, DLL hijacking attack, timing side-channel,
+    Uncontrolled resource consumption, information exposure through an error message, brute-force approach, multi-factor
+    authentication bypass, command execution, arbitrary OS command execution, Inadequate validation of URLs.
