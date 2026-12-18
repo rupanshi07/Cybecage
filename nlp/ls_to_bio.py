@@ -85,6 +85,8 @@ def main():
     ap.add_argument("--annotator", default=None, help="Label Studio user id (default: latest annotation)")
     ap.add_argument("--keep-ambiguous", action="store_true")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--train-only", nargs="*", default=[],
+                    help="CVE ids always placed in the train split (e.g. an outlier record with dozens of CVE ids)")
     a = ap.parse_args()
 
     tasks = [t for f in a.export for t in json.loads(Path(f).read_text(encoding="utf-8"))]
@@ -109,12 +111,33 @@ def main():
     groups = defaultdict(list)                    # one CVE = one group: never split across sets
     for r in rows:
         groups[r["cve_id"]].append(r)
-    ids = sorted(groups)
-    random.Random(a.seed).shuffle(ids)
-    n = len(ids); n_tr, n_va = int(0.70 * n), int(0.15 * n)
-    split_of = {i: ("train" if k < n_tr else "validation" if k < n_tr + n_va else "test")
-                for k, i in enumerate(ids)}
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    ids = sorted(groups)
+    # Split assignments are STABLE: a CVE keeps its split when more data is added later.
+    ap_path = out / "split_assignments.json"
+    assigned = {}
+    if ap_path.exists():
+        assigned = json.loads(ap_path.read_text(encoding="utf-8"))
+    else:   # bootstrap from existing split files so an already-published data version stays valid
+        for name in ("train", "validation", "test"):
+            f = out / f"{name}.jsonl"
+            if f.exists():
+                for line in f.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        assigned[json.loads(line)["cve_id"]] = name
+    pin = set(a.train_only)
+    new = [i for i in ids if i not in assigned]
+    random.Random(a.seed).shuffle(new)
+    target = {"train": 0.70, "validation": 0.15, "test": 0.15}
+    counts = Counter(assigned[i] for i in ids if i in assigned)
+    for i in new:
+        sp = "train" if i in pin else max(target, key=lambda k: target[k] * len(ids) - counts[k])
+        assigned[i] = sp
+        counts[sp] += 1
+    split_of = {i: assigned[i] for i in ids}
+    ap_path.write_text(json.dumps(dict(sorted(assigned.items())), indent=1), encoding="utf-8")
+    print(f"split assignments: {len(ids) - len(new)} kept, {len(new)} new"
+          + (f" | pinned to train: {sorted(pin & set(ids))}" if pin & set(ids) else ""))
     per = defaultdict(list)
     for i in ids:
         per[split_of[i]] += groups[i]
