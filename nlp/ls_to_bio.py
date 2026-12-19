@@ -156,7 +156,7 @@ def main():
     for name in ("train", "validation", "test"):
         c = Counter(t[2:] for r in per[name] for t in r["ner_tags"] if t.startswith("B-"))
         print(f"{name:<11}{len(per[name]):>8}" + "".join(f"{c[l]:>11}" for l in LABELS))
-    if n < 20:
+    if len(ids) < 20:
         print("NOTE: very few records; splits are only meaningful with a few hundred.", file=sys.stderr)
 
 
