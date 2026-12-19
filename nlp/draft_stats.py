@@ -1,6 +1,6 @@
 r"""Sanity-check the generated drafts before importing them into Label Studio.
 
-Usage (project root):  python nlp\draft_stats.py
+Usage (project root):  python nlp\draft_stats.py [path\to\tasks.json]
 """
 import json, sys
 from collections import Counter
@@ -8,7 +8,8 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
-tasks = json.loads((ROOT / "data/annotation/tasks.json").read_text(encoding="utf-8"))
+path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data/annotation/tasks.json"
+tasks = json.loads(path.read_text(encoding="utf-8"))
 
 spans, with_label, by_pool = Counter(), Counter(), Counter()
 for t in tasks:
