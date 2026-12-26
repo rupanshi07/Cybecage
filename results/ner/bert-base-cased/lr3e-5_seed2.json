@@ -1,0 +1,121 @@
+{
+ "model": "bert-base-cased",
+ "lr": "3e-5",
+ "seed": 2,
+ "data_hash": "d1422e8f70c8",
+ "best_epoch": 6,
+ "validation": {
+  "micro": {
+   "precision": 0.7904,
+   "recall": 0.7904,
+   "f1": 0.7904,
+   "support": 396
+  },
+  "per_entity": {
+   "CVE_ID": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 15
+   },
+   "VENDOR": {
+    "precision": 0.8077,
+    "recall": 0.75,
+    "f1": 0.7778,
+    "support": 28
+   },
+   "SOFTWARE": {
+    "precision": 0.6429,
+    "recall": 0.5696,
+    "f1": 0.604,
+    "support": 79
+   },
+   "PACKAGE": {
+    "precision": 0.4054,
+    "recall": 0.5357,
+    "f1": 0.4615,
+    "support": 28
+   },
+   "VERSION": {
+    "precision": 0.9515,
+    "recall": 0.9074,
+    "f1": 0.9289,
+    "support": 108
+   },
+   "PATCH_VERSION": {
+    "precision": 0.9583,
+    "recall": 0.92,
+    "f1": 0.9388,
+    "support": 25
+   },
+   "VULNERABILITY_TYPE": {
+    "precision": 0.7312,
+    "recall": 0.8193,
+    "f1": 0.7727,
+    "support": 83
+   },
+   "ATTACK_VECTOR": {
+    "precision": 1.0,
+    "recall": 0.9333,
+    "f1": 0.9655,
+    "support": 30
+   }
+  }
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 2.0923,
+   "val_f1": 0.0
+  },
+  {
+   "epoch": 2,
+   "loss": 0.6836,
+   "val_f1": 0.194
+  },
+  {
+   "epoch": 3,
+   "loss": 0.3422,
+   "val_f1": 0.5669
+  },
+  {
+   "epoch": 4,
+   "loss": 0.18,
+   "val_f1": 0.7104
+  },
+  {
+   "epoch": 5,
+   "loss": 0.0965,
+   "val_f1": 0.75
+  },
+  {
+   "epoch": 6,
+   "loss": 0.0638,
+   "val_f1": 0.7904
+  },
+  {
+   "epoch": 7,
+   "loss": 0.0452,
+   "val_f1": 0.7789
+  },
+  {
+   "epoch": 8,
+   "loss": 0.0303,
+   "val_f1": 0.7743
+  },
+  {
+   "epoch": 9,
+   "loss": 0.0235,
+   "val_f1": 0.7792
+  }
+ ],
+ "train_seconds": 140.1,
+ "inference_ms_per_record": 9.55,
+ "parameters": 107732753,
+ "size_mb": 431.0,
+ "device": "NVIDIA GeForce RTX 2050",
+ "versions": {
+  "python": "3.14.2",
+  "torch": "2.14.1+cu130"
+ }
+}

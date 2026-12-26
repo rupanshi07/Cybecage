@@ -1,0 +1,141 @@
+{
+ "model": "distilbert-base-cased",
+ "lr": "3e-5",
+ "seed": 2,
+ "data_hash": "d1422e8f70c8",
+ "best_epoch": 10,
+ "validation": {
+  "micro": {
+   "precision": 0.8026,
+   "recall": 0.7803,
+   "f1": 0.7913,
+   "support": 396
+  },
+  "per_entity": {
+   "CVE_ID": {
+    "precision": 0.9375,
+    "recall": 1.0,
+    "f1": 0.9677,
+    "support": 15
+   },
+   "VENDOR": {
+    "precision": 0.8333,
+    "recall": 0.7143,
+    "f1": 0.7692,
+    "support": 28
+   },
+   "SOFTWARE": {
+    "precision": 0.6351,
+    "recall": 0.5949,
+    "f1": 0.6144,
+    "support": 79
+   },
+   "PACKAGE": {
+    "precision": 0.4062,
+    "recall": 0.4643,
+    "f1": 0.4333,
+    "support": 28
+   },
+   "VERSION": {
+    "precision": 0.9245,
+    "recall": 0.9074,
+    "f1": 0.9159,
+    "support": 108
+   },
+   "PATCH_VERSION": {
+    "precision": 1.0,
+    "recall": 0.92,
+    "f1": 0.9583,
+    "support": 25
+   },
+   "VULNERABILITY_TYPE": {
+    "precision": 0.8101,
+    "recall": 0.7711,
+    "f1": 0.7901,
+    "support": 83
+   },
+   "ATTACK_VECTOR": {
+    "precision": 0.9355,
+    "recall": 0.9667,
+    "f1": 0.9508,
+    "support": 30
+   }
+  }
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 2.1981,
+   "val_f1": 0.0
+  },
+  {
+   "epoch": 2,
+   "loss": 0.7657,
+   "val_f1": 0.0
+  },
+  {
+   "epoch": 3,
+   "loss": 0.4224,
+   "val_f1": 0.4767
+  },
+  {
+   "epoch": 4,
+   "loss": 0.2369,
+   "val_f1": 0.6513
+  },
+  {
+   "epoch": 5,
+   "loss": 0.1339,
+   "val_f1": 0.7294
+  },
+  {
+   "epoch": 6,
+   "loss": 0.0904,
+   "val_f1": 0.7513
+  },
+  {
+   "epoch": 7,
+   "loss": 0.0651,
+   "val_f1": 0.7623
+  },
+  {
+   "epoch": 8,
+   "loss": 0.0502,
+   "val_f1": 0.7446
+  },
+  {
+   "epoch": 9,
+   "loss": 0.0391,
+   "val_f1": 0.7617
+  },
+  {
+   "epoch": 10,
+   "loss": 0.0324,
+   "val_f1": 0.7913
+  },
+  {
+   "epoch": 11,
+   "loss": 0.0258,
+   "val_f1": 0.7816
+  },
+  {
+   "epoch": 12,
+   "loss": 0.0242,
+   "val_f1": 0.7842
+  },
+  {
+   "epoch": 13,
+   "loss": 0.0209,
+   "val_f1": 0.7772
+  }
+ ],
+ "train_seconds": 60.0,
+ "inference_ms_per_record": 2.9,
+ "parameters": 65203985,
+ "size_mb": 260.8,
+ "device": "NVIDIA GeForce RTX 2050",
+ "versions": {
+  "python": "3.14.2",
+  "torch": "2.14.1+cu130"
+ }
+}

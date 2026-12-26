@@ -1,0 +1,126 @@
+{
+ "model": "distilbert-base-cased",
+ "lr": "3e-5",
+ "seed": 3,
+ "data_hash": "d1422e8f70c8",
+ "best_epoch": 7,
+ "validation": {
+  "micro": {
+   "precision": 0.7819,
+   "recall": 0.7424,
+   "f1": 0.7617,
+   "support": 396
+  },
+  "per_entity": {
+   "CVE_ID": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 15
+   },
+   "VENDOR": {
+    "precision": 0.8261,
+    "recall": 0.6786,
+    "f1": 0.7451,
+    "support": 28
+   },
+   "SOFTWARE": {
+    "precision": 0.5287,
+    "recall": 0.5823,
+    "f1": 0.5542,
+    "support": 79
+   },
+   "PACKAGE": {
+    "precision": 0.4167,
+    "recall": 0.3571,
+    "f1": 0.3846,
+    "support": 28
+   },
+   "VERSION": {
+    "precision": 0.9174,
+    "recall": 0.9259,
+    "f1": 0.9217,
+    "support": 108
+   },
+   "PATCH_VERSION": {
+    "precision": 1.0,
+    "recall": 0.84,
+    "f1": 0.913,
+    "support": 25
+   },
+   "VULNERABILITY_TYPE": {
+    "precision": 0.8358,
+    "recall": 0.6747,
+    "f1": 0.7467,
+    "support": 83
+   },
+   "ATTACK_VECTOR": {
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1": 0.9,
+    "support": 30
+   }
+  }
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 2.4892,
+   "val_f1": 0.0
+  },
+  {
+   "epoch": 2,
+   "loss": 0.8074,
+   "val_f1": 0.0248
+  },
+  {
+   "epoch": 3,
+   "loss": 0.4251,
+   "val_f1": 0.5099
+  },
+  {
+   "epoch": 4,
+   "loss": 0.2384,
+   "val_f1": 0.7043
+  },
+  {
+   "epoch": 5,
+   "loss": 0.1384,
+   "val_f1": 0.7473
+  },
+  {
+   "epoch": 6,
+   "loss": 0.0911,
+   "val_f1": 0.7348
+  },
+  {
+   "epoch": 7,
+   "loss": 0.0631,
+   "val_f1": 0.7617
+  },
+  {
+   "epoch": 8,
+   "loss": 0.0477,
+   "val_f1": 0.7588
+  },
+  {
+   "epoch": 9,
+   "loss": 0.0365,
+   "val_f1": 0.7515
+  },
+  {
+   "epoch": 10,
+   "loss": 0.0291,
+   "val_f1": 0.7541
+  }
+ ],
+ "train_seconds": 46.2,
+ "inference_ms_per_record": 2.91,
+ "parameters": 65203985,
+ "size_mb": 260.8,
+ "device": "NVIDIA GeForce RTX 2050",
+ "versions": {
+  "python": "3.14.2",
+  "torch": "2.14.1+cu130"
+ }
+}
