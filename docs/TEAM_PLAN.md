@@ -1,4 +1,4 @@
-# CybeCage - Team plan (4 members)
+﻿# CybeCage - Team plan (4 members)
 
 Principle: everyone gets **(A) a share of annotation, (B) a set of NER models to fine-tune, (C) one system module**.
 Nobody is blocked waiting for someone else: modules talk through the JSON contracts in `docs/INTERFACES.md`.
@@ -22,7 +22,7 @@ Five NER models, four people: M1 runs the two light baselines. Everyone also run
 * Rule: question about a case -> write it in `docs/annotation_questions.md` (CVE id + your decision), do not guess silently.
 
 ## 3. NER experiment protocol (identical for everyone)
-* Data: `data/annotation/bio/{train,validation,test}.jsonl` from the tagged release `data-v1` (frozen, same for all).
+* Data: `data/annotation/bio/{train,validation,test}.jsonl` from the tagged release `data-v2` (frozen, same for all).
 * Script: `nlp/train_ner.py --model <hf-name> --seed <n> --lr <x>` (provided by M1; do not fork the logic).
 * Fixed: max_len 256, batch 16, weight decay 0.01, warmup 10%, max 15 epochs, early stopping (patience 3) on
   validation entity-level F1; label first sub-token only.
@@ -37,7 +37,7 @@ Five NER models, four people: M1 runs the two light baselines. Everyone also run
 | # | Done when | Who |
 |---|---|---|
 | M0 | Everyone cloned the repo, environment works, Label Studio running | all |
-| M1 | Annotation round done (460 records), splits frozen as `data-v1`, shared dev data available | all / M1 |
+| M1 | Annotation round done (460 records), splits frozen as `data-v2`, shared dev data available | all / M1 |
 | M2 | NER runs finished (all models, 3 seeds), results table merged | M1-M4 |
 | M3 | Scanner + matching, log analysis + events, semantic matching each work on sample data | M2, M3, M4 |
 | M4 | Integration: Structured Threat Records in MongoDB, API, dashboard shows scan + events | all |
